@@ -1,0 +1,23 @@
+services:
+  edge:
+    build: .
+    container_name: energy-orchestrator-edge
+    depends_on:
+      cloud:
+        condition: service_completed_successfully
+    environment:
+      ROLE: edge
+      ARTIFACT_DIR: /app/artifacts
+    volumes:
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "energy_orchestrator.main"]
+
+  cloud:
+    build: .
+    container_name: energy-orchestrator-cloud
+    environment:
+      ROLE: cloud
+      ARTIFACT_DIR: /app/artifacts
+    volumes:
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "energy_orchestrator.main"]
